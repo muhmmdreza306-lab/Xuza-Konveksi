@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xuza Konveksi Bandung - Jasa Produksi Pakaian Berkualitas</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            500: '#f59e0b', // Amber Accent
+                            600: '#d97706',
+                            900: '#0f172a', // Deep Slate Navy
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS untuk Efek Interaktif -->
+    <style>
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-100 { transition-delay: 100ms; }
+        .reveal-delay-200 { transition-delay: 200ms; }
+        .reveal-delay-300 { transition-delay: 300ms; }
+
+        /* Spotlight Card */
+        .spotlight-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .spotlight-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(350px circle at var(--mouse-x, -500px) var(--mouse-y, -500px), rgba(245, 158, 11, 0.16), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .spotlight-card:hover::before {
+            opacity: 1;
+        }
+        .spotlight-card > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Tilt Card */
+        .tilt-card {
+            transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+
+        /* Magnetic Button */
+        .magnetic-btn {
+            transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 0.3s ease, box-shadow 0.3s ease;
+            will-change: transform;
+        }
+
+        /* Dropdown Menu Animation */
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-800 bg-slate-50 antialiased overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#beranda" class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-slate-900 rounded-xl flex items-center justify-center text-amber-500 font-bold text-xl shadow-md">
+                        X
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-extrabold text-xl tracking-tight text-slate-900 leading-none">XUZA</span>
+                        <span class="text-[10px] font-semibold tracking-[0.2em] text-amber-600 uppercase">Konveksi Bandung</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#beranda" class="text-sm font-medium text-slate-600 hover:text-amber-600 transition">Beranda</a>
+                    
+                    <!-- Dropdown Menu Layanan -->
+                    <div class="relative dropdown py-2">
+                        <a href="#layanan" class="text-sm font-medium text-slate-600 hover:text-amber-600 transition flex items-center gap-1.5">
+                            Layanan <i class="fas fa-chevron-down text-[10px]"></i>
+                        </a>
+                        <div class="dropdown-menu absolute left-0 top-full mt-1 w-52 bg-white rounded-2xl shadow-xl border border-slate-100 py-2 z-50">
+                            <a href="#layanan" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 hover:bg-amber-50 hover:text-amber-600 transition">
+                                <i class="fas fa-tshirt w-4 text-amber-500"></i> Kaos & T-Shirt
+                            </a>
+                            <a href="#layanan" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 hover:bg-amber-50 hover:text-amber-600 transition">
+                                <i class="fas fa-user-tie w-4 text-amber-500"></i> Kemeja & PDH/PDL
+                            </a>
+                            <a href="#layanan" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 hover:bg-amber-50 hover:text-amber-600 transition">
+                                <i class="fas fa-vest w-4 text-amber-500"></i> Jaket & Hoodie
+                            </a>
+                            <a href="#layanan" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 hover:bg-amber-50 hover:text-amber-600 transition">
+                                <i class="fas fa-shirt w-4 text-amber-500"></i> Polo Shirt
+                            </a>
+                        </div>
+                    </div>
+
+                    <a href="#keunggulan" class="text-sm font-medium text-slate-600 hover:text-amber-600 transition">Keunggulan</a>
+                    <a href="#portofolio" class="text-sm font-medium text-slate-600 hover:text-amber-600 transition">Portofolio</a>
+                    <a href="#alur" class="text-sm font-medium text-slate-600 hover:text-amber-600 transition">Cara Pesan</a>
+                    <a href="#kontak" class="magnetic-btn px-5 py-2.5 bg-slate-900 text-white text-sm font-semibold rounded-xl hover:bg-amber-600 transition shadow-md hover:shadow-lg flex items-center gap-2">
+                        <i class="fab fa-whatsapp text-base"></i> Konsultasi
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#beranda" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-amber-600">Beranda</a>
+                <a href="#layanan" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-amber-600">Layanan</a>
+                <a href="#keunggulan" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-amber-600">Keunggulan</a>
+                <a href="#portofolio" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-amber-600">Portofolio</a>
+                <a href="#alur" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-amber-600">Cara Pesan</a>
+                <a href="#kontak" class="mt-4 w-full flex justify-center items-center gap-2 px-5 py-3 bg-amber-500 text-slate-900 font-bold rounded-xl shadow">
+                    <i class="fab fa-whatsapp text-lg"></i> Pesan Sekarang
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 bg-slate-900 text-white overflow-hidden">
+        <!-- Decorative Background Pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-amber-500 blur-3xl"></div>
+            <div class="absolute bottom-0 left-0 w-96 h-96 rounded-full bg-blue-500 blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-amber-400 text-xs font-semibold tracking-wide uppercase mb-6">
+                        <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                        Vendor Konveksi Terpercaya di Bandung
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight mb-6">
+                        Wujudkan Brand & Seragam Impian Anda Bersama <span class="text-amber-500">Xuza Konveksi</span>
+                    </h1>
+                    <p class="text-slate-300 text-base sm:text-lg mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Spesialis produksi pakaian custom dengan kualitas jahitan standar ekspor, bahan premium, dan pengerjaan tepat waktu langsung dari pusat garmen Kota Bandung.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#kontak" class="magnetic-btn px-8 py-4 bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold rounded-xl shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 active:scale-95">
+                            <i class="fab fa-whatsapp text-xl"></i> Konsultasi Gratis
+                        </a>
+                        <a href="#portofolio" class="magnetic-btn px-8 py-4 bg-slate-800 hover:bg-slate-700 text-white font-semibold rounded-xl border border-slate-700 flex items-center justify-center gap-2 active:scale-95">
+                            Lihat Portofolio <i class="fas fa-arrow-right text-sm"></i>
+                        </a>
+                    </div>
+
+                    <!-- Mini Stats -->
+                    <div class="mt-12 pt-8 border-t border-slate-800 grid grid-cols-3 gap-4 text-center lg:text-left">
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-white">500+</p>
+                            <p class="text-xs text-slate-400 mt-1">Klien & Brand</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-white">50rb+</p>
+                            <p class="text-xs text-slate-400 mt-1">Pcs Diproduksi</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-white">99%</p>
+                            <p class="text-xs text-slate-400 mt-1">Tepat Waktu</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Image Showcase -->
+                <div class="relative">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-slate-700/50 bg-slate-800">
+                        <img 
+                            src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1000&q=80" 
+                            alt="Produksi Xuza Konveksi Bandung" 
+                            class="w-full h-[400px] sm:h-[480px] object-cover hover:scale-105 transition duration-700"
+                            onerror="this.src='https://placehold.co/800x600/1e293b/f59e0b?text=Xuza+Konveksi+Bandung'"
+                        >
+                        <!-- Floating Badge -->
+                        <div class="absolute bottom-6 left-6 right-6 bg-slate-900/90 backdrop-blur-md p-4 rounded-2xl border border-slate-700 flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-500 shrink-0">
+                                <i class="fas fa-award text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Garansi Kualitas 100%</h4>
+                                <p class="text-xs text-slate-300">Quality Control ketat di setiap tahap jahit & sablon.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Layanan Kami -->
+    <section id="layanan" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-amber-600 font-bold text-sm tracking-wider uppercase">Layanan Produksi</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-4">Apa yang Bisa Kami Buat?</h2>
+                <p class="text-slate-600">Kami melayani berbagai jenis kebutuhan pakaian untuk perusahaan, komunitas, instansi, hingga clothing line (brand lokal).</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Card 1 -->
+                <div class="spotlight-card tilt-card reveal group bg-slate-50 rounded-2xl p-6 border border-slate-100 hover:border-amber-500/50 hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-2xl bg-slate-900 text-amber-500 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Kaos & T-Shirt</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Cotton Combed 20s/24s/30s, Bamboo, Heavyweight. Tersedia sablon Plastisol, DTF, Discharge, dan Rubber.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="spotlight-card tilt-card reveal reveal-delay-100 group bg-slate-50 rounded-2xl p-6 border border-slate-100 hover:border-amber-500/50 hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-2xl bg-slate-900 text-amber-500 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Kemeja & PDH/PDL</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Seragam kerja, kantor, dan organisasi menggunakan bahan American Drill, Japan Drill, hingga Ripstop dengan bordir komputer presisi.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="spotlight-card tilt-card reveal reveal-delay-200 group bg-slate-50 rounded-2xl p-6 border border-slate-100 hover:border-amber-500/50 hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-2xl bg-slate-900 text-amber-500 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">
+                        <i class="fas fa-vest"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Jaket & Hoodie</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Hoodie Fleece, Varsity, Bomber, Coach Jacket, dan Windbreaker. Cocok untuk brand distro maupun kebutuhan event.
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="spotlight-card tilt-card reveal reveal-delay-300 group bg-slate-50 rounded-2xl p-6 border border-slate-100 hover:border-amber-500/50 hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-2xl bg-slate-900 text-amber-500 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">
+                        <i class="fas fa-shirt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Polo Shirt</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Kaos kerah berbahan Lacoste Pique CVC atau Cotton dengan aplikasi bordir logo yang rapi dan tahan lama.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Keunggulan Kami -->
+    <section id="keunggulan" class="py-20 bg-slate-50 border-y border-slate-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="text-amber-600 font-bold text-sm tracking-wider uppercase">Mengapa Xuza Konveksi?</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-6">Standar Kualitas Tinggi untuk Setiap Pesanan</h2>
+                    <p class="text-slate-600 mb-8 leading-relaxed">
+                        Sebagai konveksi berbasis di Bandung, kami menggabungkan keahlian penjahit berpengalaman dengan akses langsung ke supplier kain terbaik untuk memberikan harga kompetitif tanpa mengurangi kualitas.
+                    </p>
+
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                                <i class="fas fa-check-double text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-lg">Jahitan Rapi & Kuat</h4>
+                                <p class="text-slate-600 text-sm mt-1">Menggunakan mesin standar industri dengan proses Quality Control ketat sebelum dikemas.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                                <i class="fas fa-clock text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-lg">Pengerjaan Tepat Waktu</h4>
+                                <p class="text-slate-600 text-sm mt-1">Estimasi produksi transparan dan jadwal pengiriman terukur sesuai kesepakatan awal.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                                <i class="fas fa-tags text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-lg">Harga Kompetitif & Transparan</h4>
+                                <p class="text-slate-600 text-sm mt-1">Harga langsung dari tangan pertama (workshop sendiri) dengan rincian bahan yang jelas.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid Image -->
+                <div class="grid grid-cols-2 gap-4">
+                    <img 
+                        src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=600&q=80" 
+                        alt="Kaos Cotton Premium" 
+                        class="rounded-2xl shadow-md w-full h-64 object-cover"
+                        onerror="this.src='https://placehold.co/400x400/e2e8f0/0f172a?text=Bahan+Premium'"
+                    >
+                    <img 
+                        src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80" 
+                        alt="Hoodie Custom" 
+                        class="rounded-2xl shadow-md w-full h-64 object-cover mt-8"
+                        onerror="this.src='https://placehold.co/400x400/e2e8f0/0f172a?text=Hoodie+Custom'"
+                    >
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portofolio -->
+    <section id="portofolio" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-amber-600 font-bold text-sm tracking-wider uppercase">Hasil Produksi</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-4">Portofolio Pilihan</h2>
+                <p class="text-slate-600">Beberapa hasil produksi terbaik kami untuk berbagai klien di Bandung dan seluruh Indonesia.</p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-2 mb-10">
+                <button onclick="filterPortfolio('all', this)" class="filter-btn active px-5 py-2 rounded-full text-sm font-semibold bg-slate-900 text-white transition">Semua</button>
+                <button onclick="filterPortfolio('kaos', this)" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Kaos</button>
+                <button onclick="filterPortfolio('kemeja', this)" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Kemeja/PDH</button>
+                <button onclick="filterPortfolio('jaket', this)" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Jaket & Hoodie</button>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Item 1 -->
+                <div class="portfolio-item kaos group relative rounded-2xl overflow-hidden shadow-sm border border-slate-100 bg-slate-100">
+                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80" alt="Kaos Distro Bandung" class="w-full h-72 object-cover group-hover:scale-110 transition duration-500" onerror="this.src='https://placehold.co/600x400/cbd5e1/0f172a?text=Kaos+Combed+24s'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-6">
+                        <span class="text-amber-400 text-xs font-bold uppercase tracking-wider">Kaos Brand Lokal</span>
+                        <h4 class="text-white font-bold text-lg">Heavyweight Combed 24s</h4>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="portfolio-item kemeja group relative rounded-2xl overflow-hidden shadow-sm border border-slate-100 bg-slate-100">
+                    <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=600&q=80" alt="Kemeja Kerja PDH" class="w-full h-72 object-cover group-hover:scale-110 transition duration-500" onerror="this.src='https://placehold.co/600x400/cbd5e1/0f172a?text=Kemeja+PDH'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-6">
+                        <span class="text-amber-400 text-xs font-bold uppercase tracking-wider">Seragam Kantor</span>
+                        <h4 class="text-white font-bold text-lg">Kemeja PDH Japan Drill</h4>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="portfolio-item jaket group relative rounded-2xl overflow-hidden shadow-sm border border-slate-100 bg-slate-100">
+                    <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80" alt="Hoodie Fleece" class="w-full h-72 object-cover group-hover:scale-110 transition duration-500" onerror="this.src='https://placehold.co/600x400/cbd5e1/0f172a?text=Hoodie+Fleece'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-6">
+                        <span class="text-amber-400 text-xs font-bold uppercase tracking-wider">Outerwear</span>
+                        <h4 class="text-white font-bold text-lg">Hoodie Cotton Fleece 330gsm</h4>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="portfolio-item kaos group relative rounded-2xl overflow-hidden shadow-sm border border-slate-100 bg-slate-100">
+                    <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=600&q=80" alt="Kaos Hitam Sablon" class="w-full h-72 object-cover group-hover:scale-110 transition duration-500" onerror="this.src='https://placehold.co/600x400/cbd5e1/0f172a?text=Kaos+Sablon+Plastisol'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-6">
+                        <span class="text-amber-400 text-xs font-bold uppercase tracking-wider">Event & Komunitas</span>
+                        <h4 class="text-white font-bold text-lg">T-Shirt Sablon Plastisol</h4>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="portfolio-item jaket group relative rounded-2xl overflow-hidden shadow-sm border border-slate-100 bg-slate-100">
+                    <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80" alt="Jaket Bomber" class="w-full h-72 object-cover group-hover:scale-110 transition duration-500" onerror="this.src='https://placehold.co/600x400/cbd5e1/0f172a?text=Jaket+Bomber'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-6">
+                        <span class="text-amber-400 text-xs font-bold uppercase tracking-wider">Jaket Komunitas</span>
+                        <h4 class="text-white font-bold text-lg">Jaket Taslan Waterproof</h4>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="portfolio-item kemeja group relative rounded-2xl overflow-hidden shadow-sm border border-slate-100 bg-slate-100">
+                    <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80" alt="Kemeja Casual" class="w-full h-72 object-cover group-hover:scale-110 transition duration-500" onerror="this.src='https://placehold.co/600x400/cbd5e1/0f172a?text=Kemeja+Casual'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-6">
+                        <span class="text-amber-400 text-xs font-bold uppercase tracking-wider">Clothing Line</span>
+                        <h4 class="text-white font-bold text-lg">Kemeja Oxford Premium</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alur Pemesanan -->
+    <section id="alur" class="py-20 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-amber-500 font-bold text-sm tracking-wider uppercase">Mudah & Transparan</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-2 mb-4">Alur Pemesanan</h2>
+                <p class="text-slate-400">Hanya dalam 4 langkah mudah, pesanan Anda siap kami produksi dan kirim ke lokasi Anda.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="spotlight-card tilt-card reveal bg-slate-800/60 border border-slate-700 p-6 rounded-2xl relative hover:border-amber-500/50">
+                    <span class="text-5xl font-black text-slate-700/50 absolute top-4 right-5">01</span>
+                    <div class="w-12 h-12 rounded-xl bg-amber-500 text-slate-900 flex items-center justify-center font-bold text-xl mb-4">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h4 class="text-lg font-bold mb-2">Konsultasi Desain</h4>
+                    <p class="text-slate-400 text-sm">Diskusikan model, jenis bahan, warna, ukuran, dan jumlah pesanan bersama tim kami.</p>
+                </div>
+
+                <div class="spotlight-card tilt-card reveal reveal-delay-100 bg-slate-800/60 border border-slate-700 p-6 rounded-2xl relative hover:border-amber-500/50">
+                    <span class="text-5xl font-black text-slate-700/50 absolute top-4 right-5">02</span>
+                    <div class="w-12 h-12 rounded-xl bg-amber-500 text-slate-900 flex items-center justify-center font-bold text-xl mb-4">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                    </div>
+                    <h4 class="text-lg font-bold mb-2">Penawaran & DP</h4>
+                    <p class="text-slate-400 text-sm">Kami kirimkan mockup dan rincian harga. Produksi dimulai setelah pembayaran DP 50%.</p>
+                </div>
+
+                <div class="spotlight-card tilt-card reveal reveal-delay-200 bg-slate-800/60 border border-slate-700 p-6 rounded-2xl relative hover:border-amber-500/50">
+                    <span class="text-5xl font-black text-slate-700/50 absolute top-4 right-5">03</span>
+                    <div class="w-12 h-12 rounded-xl bg-amber-500 text-slate-900 flex items-center justify-center font-bold text-xl mb-4">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h4 class="text-lg font-bold mb-2">Proses Produksi</h4>
+                    <p class="text-slate-400 text-sm">Pemotongan, sablon/bordir, penjahitan, hingga Quality Control dengan laporan berkala.</p>
+                </div>
+
+                <div class="spotlight-card tilt-card reveal reveal-delay-300 bg-slate-800/60 border border-slate-700 p-6 rounded-2xl relative hover:border-amber-500/50">
+                    <span class="text-5xl font-black text-slate-700/50 absolute top-4 right-5">04</span>
+                    <div class="w-12 h-12 rounded-xl bg-amber-500 text-slate-900 flex items-center justify-center font-bold text-xl mb-4">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h4 class="text-lg font-bold mb-2">Pelunasan & Kirim</h4>
+                    <p class="text-slate-400 text-sm">Pesanan siap kirim ke seluruh Indonesia setelah pelunasan atau diambil langsung di Bandung.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak & Form WhatsApp -->
+    <section id="kontak" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100 grid grid-cols-1 lg:grid-cols-5">
+                <!-- Info Kontak -->
+                <div class="lg:col-span-2 bg-slate-900 text-white p-8 sm:p-10 flex flex-col justify-between">
+                    <div>
+                        <span class="text-amber-500 font-bold text-xs tracking-widest uppercase">Hubungi Kami</span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold mt-2 mb-4">Mulai Produksi Sekarang</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-8">
+                            Punya pertanyaan seputar bahan, harga, atau minimum order? Jangan ragu untuk menghubungi tim Xuza Konveksi Bandung.
+                        </p>
+
+                        <div class="space-y-5">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-slate-800 flex items-center justify-center text-amber-500 shrink-0">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-400">Alamat Workshop</p>
+                                    <p class="text-sm font-medium">Jl. Sukamaju No. 9, RT 01/RW 07, Kec. Lembang, Kab. Bandung Barat, Jawa Barat</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-slate-800 flex items-center justify-center text-amber-500 shrink-0">
+                                    <i class="fab fa-whatsapp"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-400">WhatsApp Admin</p>
+                                    <p class="text-sm font-medium">0857-9401-2311</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-slate-800 flex items-center justify-center text-amber-500 shrink-0">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-400">Jam Operasional</p>
+                                    <p class="text-sm font-medium">Senin - Sabtu: 08.30 - 17.00 WIB</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-10 pt-6 border-t border-slate-800 flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-amber-500 hover:text-slate-900 flex items-center justify-center transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-amber-500 hover:text-slate-900 flex items-center justify-center transition"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-amber-500 hover:text-slate-900 flex items-center justify-center transition"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+
+                <!-- Form Pesan -->
+                <div class="lg:col-span-3 p-8 sm:p-10">
+                    <h4 class="text-xl font-bold text-slate-900 mb-6">Kirim Detail Pesanan Anda</h4>
+                    <form id="orderForm" onsubmit="sendToWhatsApp(event)" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Lengkap</label>
+                                <input type="text" id="nama" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Brand / Instansi</label>
+                                <input type="text" id="instansi" placeholder="Opsional" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1.5">Jenis Produk</label>
+                                <select id="produk" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition text-sm bg-white">
+                                    <option value="Kaos / T-Shirt">Kaos / T-Shirt</option>
+                                    <option value="Kemeja / PDH / PDL">Kemeja / PDH / PDL</option>
+                                    <option value="Jaket / Hoodie">Jaket / Hoodie</option>
+                                    <option value="Polo Shirt">Polo Shirt</option>
+                                    <option value="Lainnya">Lainnya</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1.5">Estimasi Jumlah (Pcs)</label>
+                                <input type="number" id="jumlah" required min="12" placeholder="Min. 12 pcs" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Catatan / Detail Bahan & Sablon</label>
+                            <textarea id="pesan" rows="4" required placeholder="Ceritakan kebutuhan desain, warna bahan, atau deadline Anda..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition text-sm"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 bg-slate-900 hover:bg-amber-600 text-white font-bold rounded-xl shadow-lg transition flex items-center justify-center gap-2 text-base">
+                            <i class="fab fa-whatsapp text-xl"></i> Kirim Pesanan via WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-8 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm">
+            <p>&copy; 2026 <span class="text-white font-semibold">Xuza Konveksi Bandung</span>. All rights reserved.</p>
+            <p>Crafted with pride in Bandung, Indonesia.</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/6285794012311?text=Halo%20Xuza%20Konveksi%20Bandung,%20saya%20ingin%20konsultasi%20produksi." target="_blank" class="magnetic-btn fixed bottom-6 right-6 z-40 w-14 h-14 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full shadow-2xl flex items-center justify-center text-3xl">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Kembali ke atas" class="magnetic-btn fixed bottom-24 right-6 z-40 w-12 h-12 bg-slate-900 hover:bg-amber-500 text-white hover:text-slate-900 rounded-full shadow-xl flex items-center justify-center text-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Toggle Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Portfolio Filter Function
+        function filterPortfolio(category, btn) {
+            // Update active button style
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.remove('bg-slate-900', 'text-white');
+                b.classList.add('bg-slate-100', 'text-slate-600');
+            });
+            btn.classList.remove('bg-slate-100', 'text-slate-600');
+            btn.classList.add('bg-slate-900', 'text-white');
+
+            // Filter items
+            const items = document.querySelectorAll('.portfolio-item');
+            items.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Send Form Data to WhatsApp
+        function sendToWhatsApp(event) {
+            event.preventDefault();
+            
+            const nama = document.getElementById('nama').value;
+            const instansi = document.getElementById('instansi').value || '-';
+            const produk = document.getElementById('produk').value;
+            const jumlah = document.getElementById('jumlah').value;
+            const pesan = document.getElementById('pesan').value;
+
+            // Ganti nomor WhatsApp tujuan di bawah ini
+            const phoneNumber = "6285794012311"; 
+            
+            const text = `Halo *Xuza Konveksi Bandung*, saya ingin konsultasi produksi:%0A%0A` +
+                         `*Nama:* ${encodeURIComponent(nama)}%0A` +
+                         `*Brand/Instansi:* ${encodeURIComponent(instansi)}%0A` +
+                         `*Produk:* ${encodeURIComponent(produk)}%0A` +
+                         `*Estimasi Jumlah:* ${encodeURIComponent(jumlah)} pcs%0A` +
+                         `*Catatan:* ${encodeURIComponent(pesan)}`;
+
+            const waURL = `https://wa.me/${phoneNumber}?text=${text}`;
+            window.open(waURL, '_blank');
+        }
+
+        // 1. Scroll Reveal Animation
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // 2. Spotlight Card Effect
+        document.querySelectorAll('.spotlight-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+
+        // 3. 3D Tilt Card Effect
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -6;
+                const rotateY = ((x - centerX) / centerX) * 6;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+            });
+        });
+
+        // 4. Magnetic Button Effect
+        document.querySelectorAll('.magnetic-btn').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = (e.clientX - rect.left - rect.width / 2) * 0.25;
+                const y = (e.clientY - rect.top - rect.height / 2) * 0.25;
+                btn.style.transform = `translate(${x}px, ${y}px)`;
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'translate(0px, 0px)';
+            });
+        });
+
+        // 5. Back to Top Button Visibility
+        const backToTopBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+                backToTopBtn.classList.add('opacity-100', 'translate-y-0');
+            } else {
+                backToTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+                backToTopBtn.classList.remove('opacity-100', 'translate-y-0');
+            }
+        });
+    </script>
+</body>
+</html>
